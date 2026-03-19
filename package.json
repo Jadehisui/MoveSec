@@ -1,0 +1,179 @@
+{
+  "name": "movesec",
+  "displayName": "MoveSec — AI Security Auditor",
+  "description": "AI-powered security audit tool for Sui Move and Libra/Aptos Move smart contracts using Claude AI",
+  "version": "1.0.0",
+  "publisher": "movesec",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/movesec/movesec-vscode"
+  },
+  "homepage": "https://github.com/movesec/movesec-vscode#readme",
+  "bugs": {
+    "url": "https://github.com/movesec/movesec-vscode/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Linters",
+    "Other"
+  ],
+  "keywords": [
+    "move",
+    "sui",
+    "aptos",
+    "libra",
+    "security",
+    "audit",
+    "smart contract",
+    "claude",
+    "AI"
+  ],
+  "activationEvents": [
+    "onLanguage:move",
+    "workspaceContains:**/*.move"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "movesec.analyzeFile",
+        "title": "MoveSec: Analyze Current File",
+        "icon": "$(shield)"
+      },
+      {
+        "command": "movesec.analyzeWorkspace",
+        "title": "MoveSec: Analyze Entire Workspace",
+        "icon": "$(search)"
+      },
+      {
+        "command": "movesec.generateReport",
+        "title": "MoveSec: Generate Security Report"
+      },
+      {
+        "command": "movesec.setApiKey",
+        "title": "MoveSec: Set Claude API Key"
+      },
+      {
+        "command": "movesec.setupPython",
+        "title": "MoveSec: Install Python Dependencies"
+      },
+      {
+        "command": "movesec.startServer",
+        "title": "MoveSec: Start Analysis Server"
+      },
+      {
+        "command": "movesec.stopServer",
+        "title": "MoveSec: Stop Analysis Server"
+      },
+      {
+        "command": "movesec.manageSkills",
+        "title": "MoveSec: Manage Skills",
+        "icon": "$(extensions)"
+      }
+    ],
+    "configuration": {
+      "title": "MoveSec",
+      "properties": {
+        "movesec.claudeModel": {
+          "type": "string",
+          "default": "claude-opus-4-5",
+          "enum": [
+            "claude-opus-4-5",
+            "claude-3-5-sonnet-20241022",
+            "claude-3-opus-20240229",
+            "claude-3-haiku-20240307"
+          ],
+          "enumDescriptions": [
+            "Claude Opus 4.5 — Best quality (recommended)",
+            "Claude 3.5 Sonnet — Fast & accurate",
+            "Claude 3 Opus — High quality",
+            "Claude 3 Haiku — Fastest & cheapest"
+          ],
+          "description": "Claude model to use for security analysis"
+        },
+        "movesec.language": {
+          "type": "string",
+          "default": "auto",
+          "enum": [
+            "auto",
+            "sui_move",
+            "libra_move"
+          ],
+          "enumDescriptions": [
+            "Auto-detect from file contents",
+            "Sui Move dialect",
+            "Libra / Aptos Move dialect"
+          ],
+          "description": "Move language dialect to analyze"
+        },
+        "movesec.serverPort": {
+          "type": "number",
+          "default": 7890,
+          "minimum": 1024,
+          "maximum": 65535,
+          "description": "Port number for the local analysis server"
+        },
+        "movesec.autoAnalyze": {
+          "type": "boolean",
+          "default": false,
+          "description": "Automatically analyze .move files on save"
+        },
+        "movesec.pythonPath": {
+          "type": "string",
+          "default": "python3",
+          "description": "Path to Python interpreter (python3 or full path)"
+        }
+      }
+    },
+    "menus": {
+      "editor/context": [
+        {
+          "command": "movesec.analyzeFile",
+          "when": "resourceExtname == .move",
+          "group": "1_movesec@1"
+        },
+        {
+          "command": "movesec.generateReport",
+          "when": "resourceExtname == .move",
+          "group": "1_movesec@2"
+        }
+      ],
+      "editor/title": [
+        {
+          "command": "movesec.analyzeFile",
+          "when": "resourceExtname == .move",
+          "group": "navigation"
+        }
+      ]
+    },
+    "languages": [
+      {
+        "id": "move",
+        "aliases": [
+          "Move",
+          "move"
+        ],
+        "extensions": [
+          ".move"
+        ]
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package",
+    "publish": "vsce publish"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "@types/node": "^20.0.0",
+    "typescript": "^5.3.0",
+    "@vscode/vsce": "^3.0.0"
+  }
+}

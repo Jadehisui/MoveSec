@@ -1,0 +1,16 @@
+node_modules/
+out/
+*.vsix
+__pycache__/
+**/__pycache__/
+*.py[cod]
+.env
+.venv/
+venv/
+*.egg-info/
+dist/
+.DS_Store
+# VS Code test runner
+.vscode-test/
+# License cache (user-local)
+**/.movesec/license_cache.json

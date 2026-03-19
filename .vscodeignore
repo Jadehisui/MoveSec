@@ -1,0 +1,29 @@
+# Exclude test output but KEEP out/ (compiled extension JS)
+node_modules/
+.vscode-test/
+*.vsix
+
+# Dev / source files (not needed at runtime)
+src/**
+tsconfig.json
+.eslintrc*
+**/*.map
+.github/**
+
+# Python dev
+python/__pycache__/
+python/**/__pycache__/
+python/*.pyc
+python/**/*.pyc
+python/test_*.py
+python/license_validator.py
+
+# Virtual environment
+.venv/
+venv/
+
+# Misc
+.DS_Store
+*.log
+.env
+
